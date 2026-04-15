@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BiRAGAS × Kirkwood — Comprehensive Compatibility Analysis</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a1628;--card:rgba(15,25,50,0.85);--blue:#00d4ff;--green:#00e676;--coral:#ff6b6b;--gold:#ffd700;--text:#e8eaf6;--dim:#8892a4;--border:rgba(0,212,255,0.15)}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);overflow:hidden;height:100vh;width:100vw}
+.molecular-bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;overflow:hidden;pointer-events:none}
+.mol{position:absolute;border-radius:50%;opacity:.06;animation:floatMol linear infinite}
+.mol.hex{border-radius:0;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%)}
+@keyframes floatMol{0%{transform:translateY(110vh) rotate(0deg)}100%{transform:translateY(-10vh) rotate(360deg)}}
+.helix{position:absolute;width:2px;opacity:.04;animation:helixFloat linear infinite}
+@keyframes helixFloat{0%{transform:translateY(110vh)}100%{transform:translateY(-10vh)}}
+#slides{display:flex;height:100vh;transition:transform .6s cubic-bezier(.25,.46,.45,.94);position:relative;z-index:1}
+.slide{min-width:100vw;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px 80px;position:relative}
+.slide-inner{max-width:1200px;width:100%;z-index:2}
+h1{font-size:2.8em;font-weight:700;background:linear-gradient(135deg,var(--blue),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px;line-height:1.2}
+h2{font-size:1.8em;font-weight:600;color:var(--blue);margin-bottom:16px;border-left:4px solid var(--green);padding-left:16px}
+h3{font-size:1.2em;color:var(--green);margin:10px 0 6px;font-weight:600}
+p,.desc{font-size:.95em;color:var(--dim);line-height:1.6;margin-bottom:8px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin:8px 0;backdrop-filter:blur(10px)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}
+.stat{text-align:center;padding:14px}
+.stat .num{font-size:2.2em;font-weight:700;color:var(--blue)}
+.stat .lbl{font-size:.8em;color:var(--dim);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:.85em;margin:8px 0}
+th{background:rgba(0,212,255,.12);color:var(--blue);padding:8px 10px;text-align:left;font-weight:600;border-bottom:2px solid var(--border)}
+td{padding:7px 10px;border-bottom:1px solid var(--border)}
+tr:hover{background:rgba(0,212,255,.04)}
+.tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:.75em;font-weight:600;margin:2px}
+.tag-green{background:rgba(0,230,118,.15);color:var(--green)}
+.tag-blue{background:rgba(0,212,255,.15);color:var(--blue)}
+.tag-coral{background:rgba(255,107,107,.15);color:var(--coral)}
+.tag-gold{background:rgba(255,215,0,.15);color:var(--gold)}
+.tag-red{background:rgba(255,60,60,.2);color:#ff4444}
+.bar-wrap{height:22px;background:rgba(255,255,255,.06);border-radius:11px;overflow:hidden;margin:4px 0}
+.bar{height:100%;border-radius:11px;display:flex;align-items:center;padding-left:10px;font-size:.7em;font-weight:700;color:#fff;transition:width .8s ease}
+.score-circle{width:200px;height:200px;border-radius:50%;border:8px solid var(--green);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 0 40px rgba(0,230,118,.2)}
+.score-circle .big{font-size:3em;font-weight:800;color:var(--green)}
+.score-circle .sub{font-size:.9em;color:var(--dim)}
+.timeline-row{display:flex;align-items:flex-start;margin:6px 0}
+.timeline-dot{width:12px;height:12px;border-radius:50%;background:var(--blue);margin-top:4px;margin-right:12px;flex-shrink:0}
+.timeline-dot.gold{background:var(--gold)}
+.tier-card{border-radius:12px;padding:20px;text-align:center;border:2px solid var(--border)}
+.tier-card.t1{border-color:var(--green)}
+.tier-card.t2{border-color:var(--blue)}
+.tier-card.t3{border-color:var(--gold)}
+.tier-card h3{text-align:center}
+.tier-card .price{font-size:1.4em;font-weight:700;margin:6px 0}
+.subtitle{font-size:1.1em;color:var(--dim);margin-bottom:20px}
+.big-title{font-size:4em;font-weight:800;background:linear-gradient(135deg,var(--blue),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-align:center;line-height:1.1}
+.cascade{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0;font-size:.85em}
+.cascade .node{background:rgba(0,212,255,.1);border:1px solid var(--border);padding:3px 10px;border-radius:6px;color:var(--blue);font-weight:600}
+.cascade .arrow{color:var(--green);font-weight:700}
+/* NAV */
+#nav{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:12px;background:rgba(10,22,40,.9);border:1px solid var(--border);border-radius:30px;padding:8px 20px;backdrop-filter:blur(10px)}
+#nav button{background:none;border:1px solid var(--border);color:var(--blue);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1em;display:flex;align-items:center;justify-content:center;transition:all .2s}
+#nav button:hover{background:var(--blue);color:var(--bg)}
+#counter{color:var(--dim);font-size:.85em;min-width:60px;text-align:center}
+#progress{position:fixed;bottom:0;left:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--green));z-index:100;transition:width .4s}
+#audio-btn{font-size:.9em !important;width:auto !important;padding:0 12px !important;border-radius:18px !important}
+</style>
+</head>
+<body>
+<div class="molecular-bg" id="molBg"></div>
+<div id="progress"></div>
+<div id="slides">
+<!-- SLIDE 1: TITLE -->
+<div class="slide"><div class="slide-inner" style="text-align:center">
+<p style="color:var(--dim);font-size:.9em;letter-spacing:4px;margin-bottom:30px">AYASS BIOSCIENCE × UPMC HILLMAN CANCER CENTER</p>
+<div class="big-title">BiRAGAS × Kirkwood</div>
+<p style="font-size:1.4em;color:var(--dim);margin:20px 0 30px">Comprehensive Compatibility, Integration & Synergy Analysis</p>
+<div style="display:flex;justify-content:center;gap:30px;margin:30px 0">
+<div class="stat"><div class="num">9.4/10</div><div class="lbl">Compatibility Score</div></div>
+<div class="stat"><div class="num">23</div><div class="lbl">Modules Mapped</div></div>
+<div class="stat"><div class="num">35</div><div class="lbl">Molecules Profiled</div></div>
+<div class="stat"><div class="num">10</div><div class="lbl">Synergy Projects</div></div>
+</div>
+<p style="color:var(--dim);font-size:.85em;margin-top:40px">April 2026 | Ayass BioScience, LLC | Frisco, Texas</p>
+</div></div>
+
+<!-- SLIDE 2: KIRKWOOD PROFILE -->
+<div class="slide"><div class="slide-inner">
+<h2>Dr. John M. Kirkwood, MD</h2>
+<p class="subtitle">Distinguished Service Professor of Medicine — UPMC Hillman Cancer Center</p>
+<div class="grid2">
+<div class="card">
+<table>
+<tr><td style="color:var(--dim);width:35%">Title</td><td>Sandra & Thomas Usher Chair in Melanoma Research</td></tr>
+<tr><td style="color:var(--dim)">Role</td><td>Co-Director, Melanoma & Skin Cancer Program</td></tr>
+<tr><td style="color:var(--dim)">Career</td><td><strong>50+ years</strong> (1973–present)</td></tr>
+<tr><td style="color:var(--dim)">MD</td><td>Yale University School of Medicine, 1973</td></tr>
+<tr><td style="color:var(--dim)">Email</td><td style="color:var(--blue)">kirkwoodjm@upmc.edu</td></tr>
+</table>
+</div>
+<div class="card">
+<div class="grid2">
+<div class="stat"><div class="num">600+</div><div class="lbl">Publications</div></div>
+<div class="stat"><div class="num">300+</div><div class="lbl">Clinical Trials</div></div>
+<div class="stat"><div class="num">541</div><div class="lbl">Melanoma Papers (PubMed)</div></div>
+<div class="stat"><div class="num">200+</div><div class="lbl">Fellows Trained</div></div>
+</div>
+<p style="text-align:center;margin-top:12px"><span class="tag tag-gold">🏆 Giant of Cancer Care® 2017</span></p>
+</div>
+</div>
+</div></div>
+
+<!-- SLIDE 3: TIMELINE -->
+<div class="slide"><div class="slide-inner">
+<h2>Landmark Career Timeline</h2>
+<div class="grid2">
+<div>
+<div class="timeline-row"><div class="timeline-dot"></div><div><strong>1973</strong> — MD, Yale University. Tumor immunology at Sloan-Kettering</div></div>
+<div class="timeline-row"><div class="timeline-dot"></div><div><strong>1978</strong> — Co-founded Yale Melanoma Unit</div></div>
+<div class="timeline-row"><div class="timeline-dot"></div><div><strong>1986</strong> — Recruited to Pittsburgh as Chief, Medical Oncology</div></div>
+<div class="timeline-row"><div class="timeline-dot gold"></div><div><strong>1996</strong> — <span style="color:var(--gold)">E1684: FIRST FDA-approved adjuvant melanoma therapy</span></div></div>
+<div class="timeline-row"><div class="timeline-dot"></div><div><strong>2005</strong> — Founded International Melanoma Working Group</div></div>
+<div class="timeline-row"><div class="timeline-dot"></div><div><strong>2011</strong> — Contributed to ipilimumab FDA approval</div></div>
+</div>
+<div>
+<div class="timeline-row"><div class="timeline-dot gold"></div><div><strong>2017</strong> — <span style="color:var(--gold)">Named Giant of Cancer Care® by OncLive</span></div></div>
+<div class="timeline-row"><div class="timeline-dot"></div><div><strong>2021</strong> — FMT overcomes anti-PD-1 resistance (<em>Science</em>)</div></div>
+<div class="timeline-row"><div class="timeline-dot"></div><div><strong>2023</strong> — CheckMate 76K: adjuvant nivolumab (<em>Nat Med</em>)</div></div>
+<div class="timeline-row"><div class="timeline-dot gold"></div><div><strong>2024</strong> — <span style="color:var(--gold)">LAG-3/PD-1 synergy — 2 papers in <em>Cell</em></span></div></div>
+<div class="timeline-row"><div class="timeline-dot"></div><div><strong>2024</strong> — COMBI-AD final results (<em>NEJM</em>)</div></div>
+<div class="timeline-row"><div class="timeline-dot"></div><div><strong>2026</strong> — Cutaneous Melanoma: A Review (<em>JAMA</em>)</div></div>
+</div>
+</div>
+</div></div>
+
+<!-- SLIDE 4: RESEARCH AREAS -->
+<div class="slide"><div class="slide-inner">
+<h2>Eight Research Focus Areas</h2>
+<div class="grid4">
+<div class="card" style="text-align:center;border-color:var(--blue)"><h3 style="border:0;padding:0">🔬 Immunotherapy</h3><p>IFN, checkpoints, TIL, vaccines, FMT, neoadjuvant</p></div>
+<div class="card" style="text-align:center;border-color:var(--green)"><h3 style="border:0;padding:0">🎯 Targeted Therapy</h3><p>BRAF/MEK, PI3K, JAK/STAT inhibitors</p></div>
+<div class="card" style="text-align:center;border-color:var(--gold)"><h3 style="border:0;padding:0">📊 Biomarkers</h3><p>ctDNA, TILs, TMB, ARG1, radiomics</p></div>
+<div class="card" style="text-align:center;border-color:var(--coral)"><h3 style="border:0;padding:0">🛡️ Prevention</h3><p>Nevus progression, BRAF/STAT3, sulforaphane</p></div>
+<div class="card" style="text-align:center;border-color:var(--blue)"><h3 style="border:0;padding:0">👁️ Uveal Melanoma</h3><p>Tebentafusp, GZ17-6.02</p></div>
+<div class="card" style="text-align:center;border-color:var(--green)"><h3 style="border:0;padding:0">🧠 Brain Mets</h3><p>Ipi+nivo, microenvironment</p></div>
+<div class="card" style="text-align:center;border-color:var(--coral)"><h3 style="border:0;padding:0">⚔️ Resistance</h3><p>LAG-3/PD-1, JAK loss, B2M, WNT</p></div>
+<div class="card" style="text-align:center;border-color:var(--gold)"><h3 style="border:0;padding:0">📋 Trial Design</h3><p>ECOG chair 30yr, 300+ trials</p></div>
+</div>
+</div></div>
+
+<!-- SLIDE 5: BiRAGAS OVERVIEW -->
+<div class="slide"><div class="slide-inner" style="text-align:center">
+<h1>BiRAGAS Platform</h1>
+<p class="subtitle">Biological Retrieval-Augmented Generation Assessment System v2.0</p>
+<div style="display:flex;justify-content:center;gap:24px;margin:24px 0;flex-wrap:wrap">
+<div class="card stat" style="min-width:180px"><div class="num" style="font-size:1.6em">7-Phase</div><div class="lbl">Causality Pipeline</div></div>
+<div class="card stat" style="min-width:180px"><div class="num" style="font-size:1.6em">23</div><div class="lbl">Modules</div></div>
+<div class="card stat" style="min-width:180px"><div class="num" style="font-size:1.6em">88.9B</div><div class="lbl">CRISPR Combinations</div></div>
+<div class="card stat" style="min-width:180px"><div class="num" style="font-size:1.6em">8.6M</div><div class="lbl">Bio-RAG Vectors</div></div>
+<div class="card stat" style="min-width:180px"><div class="num" style="font-size:1.6em">60+</div><div class="lbl">Disease Analyses</div></div>
+<div class="card stat" style="min-width:180px"><div class="num" style="font-size:1.6em">9</div><div class="lbl">Evidence Streams</div></div>
+</div>
+<p style="max-width:700px;margin:0 auto">A 4-layer causal DAG topology — from SNPs through genes and pathways to disease outcomes — validated by 5-method Mendelian Randomization and stress-tested across 17 differential diagnosis scenarios.</p>
+</div></div>
+<!-- SLIDE 6: 4-LAYER DAG -->
+<div class="slide"><div class="slide-inner">
+<h2>4-Layer DAG Topology — Melanoma Application</h2>
+<div class="card" style="text-align:center;padding:30px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:800px;margin:0 auto">
+<div style="background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.3);border-radius:10px;padding:14px"><span class="tag tag-gold">LAYER 0 — SOURCE</span><br><strong>SNPs & GWAS Hits</strong><br><span style="color:var(--dim);font-size:.85em">BRAF rs113488022 • MC1R rs1805007 • CDKN2A rs3731239 • MITF • TERT promoter • PD-L1 regulatory • LAG-3 eQTLs</span></div>
+<div style="color:var(--green);font-size:1.4em">⬇</div>
+<div style="background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.3);border-radius:10px;padding:14px"><span class="tag tag-blue">LAYER 1 — REGULATORY</span><br><strong>Genes (Causal + Perturbation Metadata)</strong><br><span style="color:var(--dim);font-size:.85em">BRAF • NRAS • PD-1 • LAG-3 • CTLA-4 • TIM-3 • TIGIT • JAK1/2 • STAT1 • IRF1 • B2M • TOX • TCF7 • IFNG • ARG1 • IDO1 • β-catenin • PTEN • MYC</span></div>
+<div style="color:var(--green);font-size:1.4em">⬇</div>
+<div style="background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.3);border-radius:10px;padding:14px"><span class="tag tag-green">LAYER 2 — PROGRAM</span><br><strong>Pathways, GO Terms, Cell Types</strong><br><span style="color:var(--dim);font-size:.85em">MAPK signaling • PI3K-AKT-mTOR • WNT/β-catenin • Antigen presentation • T-cell activation • T-cell exhaustion • Treg suppression • MDSC recruitment • Angiogenesis</span></div>
+<div style="color:var(--green);font-size:1.4em">⬇</div>
+<div style="background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.3);border-radius:10px;padding:14px"><span class="tag tag-coral">LAYER 3 — TRAIT</span><br><strong>Disease Outcomes</strong><br><span style="color:var(--dim);font-size:.85em">Melanoma Progression • Immunotherapy Response • irAEs • Overall Survival • Recurrence-Free Survival</span></div>
+</div>
+</div>
+</div></div>
+
+<!-- SLIDE 7: 7-PHASE PIPELINE -->
+<div class="slide"><div class="slide-inner">
+<h2>7-Phase Causality Pipeline</h2>
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0">
+<div class="card" style="flex:1;min-width:140px;text-align:center;border-top:3px solid var(--blue)"><strong style="color:var(--blue)">Phase 1</strong><br><span style="font-size:.8em">Causality Foundation</span><br><span style="font-size:.7em;color:var(--dim)">DAGBuilder + MRValidator</span></div>
+<div class="card" style="flex:1;min-width:140px;text-align:center;border-top:3px solid var(--blue)"><strong style="color:var(--blue)">Phase 2</strong><br><span style="font-size:.8em">Network Importance</span><br><span style="font-size:.7em;color:var(--dim)">Centrality + TargetScorer</span></div>
+<div class="card" style="flex:1;min-width:140px;text-align:center;border-top:3px solid var(--green)"><strong style="color:var(--green)">Phase 3</strong><br><span style="font-size:.8em">Causal Calculus</span><br><span style="font-size:.7em;color:var(--dim)">Directionality + Confounding</span></div>
+<div class="card" style="flex:1;min-width:140px;text-align:center;border-top:3px solid var(--green)"><strong style="color:var(--green)">Phase 4</strong><br><span style="font-size:.8em">In-Silico Perturbation</span><br><span style="font-size:.7em;color:var(--dim)">do-calculus + Resistance</span></div>
+<div class="card" style="flex:1;min-width:140px;text-align:center;border-top:3px solid var(--gold)"><strong style="color:var(--gold)">Phase 5</strong><br><span style="font-size:.8em">Pharma Intervention</span><br><span style="font-size:.7em;color:var(--dim)">Targets + Combinations</span></div>
+<div class="card" style="flex:1;min-width:140px;text-align:center;border-top:3px solid var(--gold)"><strong style="color:var(--gold)">Phase 6</strong><br><span style="font-size:.8em">Comparative Evolution</span><br><span style="font-size:.7em;color:var(--dim)">Patient Stratification</span></div>
+<div class="card" style="flex:1;min-width:140px;text-align:center;border-top:3px solid var(--coral)"><strong style="color:var(--coral)">Phase 7</strong><br><span style="font-size:.8em">Inspection & LLM</span><br><span style="font-size:.7em;color:var(--dim)">Evidence Audit + Reports</span></div>
+</div>
+<p style="text-align:center;margin-top:12px">All 23 modules communicate through a shared NetworkX DiGraph progressively enriched through each phase.</p>
+</div></div>
+
+<!-- SLIDE 8: OVERALL SCORE -->
+<div class="slide"><div class="slide-inner" style="text-align:center">
+<h1>Overall Compatibility Score</h1>
+<div class="score-circle" style="margin:30px auto"><div class="big">9.4</div><div class="sub">out of 10</div></div>
+<p style="font-size:1.3em;color:var(--green);font-weight:600;margin-bottom:20px">Exceptional Compatibility</p>
+<div class="grid3" style="max-width:700px;margin:0 auto">
+<div class="stat"><div class="num" style="color:var(--green)">10</div><div class="lbl">Dimensions scored 10/10</div></div>
+<div class="stat"><div class="num" style="color:var(--blue)">15</div><div class="lbl">Modules at 10/10</div></div>
+<div class="stat"><div class="num" style="color:var(--gold)">4</div><div class="lbl">Transformative projects</div></div>
+</div>
+</div></div>
+
+<!-- SLIDE 9: 12 DIMENSIONS BAR CHART -->
+<div class="slide"><div class="slide-inner">
+<h2>12 Compatibility Dimensions — Scored</h2>
+<div style="font-size:.85em">
+<div style="display:flex;align-items:center;margin:5px 0"><span style="width:240px;flex-shrink:0">Causal Biomarkers (15%)</span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:100%;background:linear-gradient(90deg,var(--blue),var(--green))">10/10</div></div></div>
+<div style="display:flex;align-items:center;margin:5px 0"><span style="width:240px;flex-shrink:0">Resistance Mechanisms (12%)</span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:100%;background:linear-gradient(90deg,var(--blue),var(--green))">10/10</div></div></div>
+<div style="display:flex;align-items:center;margin:5px 0"><span style="width:240px;flex-shrink:0">Patient Stratification (12%)</span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:100%;background:linear-gradient(90deg,var(--blue),var(--green))">10/10</div></div></div>
+<div style="display:flex;align-items:center;margin:5px 0"><span style="width:240px;flex-shrink:0">CRISPR Modeling (10%)</span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:90%;background:var(--blue)">9/10</div></div></div>
+<div style="display:flex;align-items:center;margin:5px 0"><span style="width:240px;flex-shrink:0">Multi-Modal Integration (10%)</span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:100%;background:linear-gradient(90deg,var(--blue),var(--green))">10/10</div></div></div>
+<div style="display:flex;align-items:center;margin:5px 0"><span style="width:240px;flex-shrink:0">Drug Combination Synergy (8%)</span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:100%;background:linear-gradient(90deg,var(--blue),var(--green))">10/10</div></div></div>
+<div style="display:flex;align-items:center;margin:5px 0"><span style="width:240px;flex-shrink:0">Neoadjuvant Trial Design (8%)</span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:90%;background:var(--blue)">9/10</div></div></div>
+<div style="display:flex;align-items:center;margin:5px 0"><span style="width:240px;flex-shrink:0">Melanoma Prevention (5%)</span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:80%;background:var(--gold)">8/10</div></div></div>
+<div style="display:flex;align-items:center;margin:5px 0"><span style="width:240px;flex-shrink:0">Uveal Melanoma (5%)</span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:90%;background:var(--blue)">9/10</div></div></div>
+<div style="display:flex;align-items:center;margin:5px 0"><span style="width:240px;flex-shrink:0">Trial Biomarker Discovery (5%)</span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:100%;background:linear-gradient(90deg,var(--blue),var(--green))">10/10</div></div></div>
+<div style="display:flex;align-items:center;margin:5px 0"><span style="width:240px;flex-shrink:0">Brain Metastasis (5%)</span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:80%;background:var(--gold)">8/10</div></div></div>
+<div style="display:flex;align-items:center;margin:5px 0"><span style="width:240px;flex-shrink:0">Radiomics Integration (5%)</span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:70%;background:var(--coral)">7/10</div></div></div>
+</div>
+</div></div>
+
+<!-- SLIDE 10: DIM 1 CAUSAL BIOMARKERS -->
+<div class="slide"><div class="slide-inner">
+<h2>Dim 1: Causal Inference for Immunotherapy Biomarkers <span class="tag tag-green">10/10</span></h2>
+<div class="grid2">
+<div class="card"><h3>Kirkwood's Biomarker Panel</h3>
+<p>• ctDNA: BRAF V600E, NRAS Q61, TERT C228T/C250T VAF tracking</p>
+<p>• CD8+ TILs: threshold ≥222.9 cells/mm²</p>
+<p>• TMB: ≥14.7 Mut/Mb cutoff for anti-PD-1 response</p>
+<p>• Serum Arginase-1: MDSC fitness surrogate</p>
+<p>• IFN-γ gene signature + TMB = 100% pCR prediction</p>
+<p>• Integrative immune signatures (circulating + tumoral)</p>
+<p style="color:var(--coral);margin-top:8px"><strong>Gap:</strong> All correlative — none causally validated</p>
+</div>
+<div class="card"><h3>BiRAGAS Solution</h3>
+<p>• <strong>MRValidator</strong>: 5 MR methods (IVW, Egger, WM, WMode, PRESSO)</p>
+<p>• <strong>Steiger directionality</strong>: confirms exposure→outcome direction</p>
+<p>• <strong>CausalityTester</strong>: tests true causal relationships</p>
+<p>• <strong>DirectionalityTester</strong>: 5-stream evidence resolution</p>
+<p>• <strong>EvidenceInspector</strong>: ≥2 evidence types per edge required</p>
+<p style="color:var(--green);margin-top:8px"><strong>Output:</strong> Field's first causally validated melanoma biomarker panel with MR P-values < 5×10⁻⁸</p>
+</div>
+</div>
+</div></div>
+<!-- SLIDE 11: MOLECULAR NODES TABLE -->
+<div class="slide"><div class="slide-inner">
+<h2>Key Molecular Nodes in Melanoma DAG</h2>
+<table><thead><tr><th>Gene/Molecule</th><th>DAG Layer</th><th>ACE Score</th><th>Evidence Wt</th><th>Causal Tier</th><th>Clinical Role</th></tr></thead><tbody>
+<tr><td><strong>BRAF V600E</strong></td><td>L0 Source</td><td style="color:var(--coral)">-0.85</td><td>0.90</td><td><span class="tag tag-green">Tier 1</span></td><td>ctDNA monitoring, BRAFi eligibility</td></tr>
+<tr><td><strong>NRAS Q61</strong></td><td>L0 Source</td><td style="color:var(--coral)">-0.72</td><td>0.90</td><td><span class="tag tag-green">Tier 1</span></td><td>ctDNA, MEKi eligibility</td></tr>
+<tr><td><strong>IFNG (IFN-γ)</strong></td><td>L1 Regulatory</td><td>—</td><td>0.95</td><td><span class="tag tag-green">Tier 1</span></td><td>Master antitumor cytokine, pCR predictor</td></tr>
+<tr><td><strong>TCF7 (TCF-1)</strong></td><td>L1 Regulatory</td><td>—</td><td>0.85</td><td><span class="tag tag-green">Tier 1</span></td><td>Stem-like CD8+, anti-PD-1 response</td></tr>
+<tr><td><strong>TOX</strong></td><td>L1 Regulatory</td><td style="color:var(--coral)">-0.62</td><td>0.85</td><td><span class="tag tag-green">Tier 1</span></td><td>Exhaustion driver</td></tr>
+<tr><td><strong>PD-1 (PDCD1)</strong></td><td>L1 Regulatory</td><td style="color:var(--coral)">-0.72</td><td>0.95</td><td><span class="tag tag-green">Tier 1</span></td><td>Nivolumab/pembrolizumab target</td></tr>
+<tr><td><strong>LAG-3</strong></td><td>L1 Regulatory</td><td style="color:var(--coral)">-0.68</td><td>0.95</td><td><span class="tag tag-green">Tier 1</span></td><td>Relatlimab target (Cell 2024)</td></tr>
+<tr><td><strong>β-catenin</strong></td><td>L1 Regulatory</td><td style="color:var(--coral)">-0.74</td><td>0.90</td><td><span class="tag tag-green">Tier 1</span></td><td>Immune desert driver</td></tr>
+<tr><td><strong>ARG1</strong></td><td>L1 Regulatory</td><td style="color:var(--coral)">-0.48</td><td>0.80</td><td><span class="tag tag-blue">Tier 2</span></td><td>Serum biomarker + therapeutic target</td></tr>
+<tr><td><strong>JAK1</strong></td><td>L1 Regulatory</td><td style="color:var(--coral)">-0.91</td><td>0.95</td><td><span class="tag tag-red">RESISTANCE</span></td><td>⚠️ DO NOT TARGET — IFN loss</td></tr>
+<tr><td><strong>B2M</strong></td><td>L1 Regulatory</td><td style="color:var(--coral)">-0.88</td><td>0.95</td><td><span class="tag tag-red">RESISTANCE</span></td><td>⚠️ Terminal resistance (29.4%)</td></tr>
+</tbody></table>
+</div></div>
+
+<!-- SLIDE 12: DIM 2 RESISTANCE -->
+<div class="slide"><div class="slide-inner">
+<h2>Dim 2: Checkpoint Inhibitor Resistance <span class="tag tag-green">10/10</span></h2>
+<p class="subtitle">BiRAGAS ResistanceMechanismIdentifier scores 5 resistance types</p>
+<div class="grid3" style="grid-template-columns:1fr 1fr 1fr 1fr 1fr">
+<div class="card" style="border-top:3px solid var(--coral);text-align:center"><h3 style="color:var(--coral);border:0;padding:0">Type 1</h3><strong>Genetic Bypass</strong><p style="font-size:.8em">JAK1 LOF (30%)<br>JAK2 LOF<br>B2M loss (29.4%)</p></div>
+<div class="card" style="border-top:3px solid var(--gold);text-align:center"><h3 style="color:var(--gold);border:0;padding:0">Type 2</h3><strong>Feedback</strong><p style="font-size:.8em">LAG-3 ↑<br>TIM-3 ↑<br>TIGIT ↑<br>VISTA ↑</p></div>
+<div class="card" style="border-top:3px solid var(--blue);text-align:center"><h3 style="color:var(--blue);border:0;padding:0">Type 3</h3><strong>Immune Exclusion</strong><p style="font-size:.8em">WNT/β-catenin<br>CXCL9/10↓<br>T-cell excluded</p></div>
+<div class="card" style="border-top:3px solid var(--green);text-align:center"><h3 style="color:var(--green);border:0;padding:0">Type 4</h3><strong>Myeloid</strong><p style="font-size:.8em">ARG1 (MDSCs)<br>IDO1 (kynurenine)<br>CSF1/CSF1R (M2)</p></div>
+<div class="card" style="border-top:3px solid var(--dim);text-align:center"><h3 style="color:var(--dim);border:0;padding:0">Type 5</h3><strong>Antigen Loss</strong><p style="font-size:.8em">MHC-I ↓<br>Neoantigen editing<br>Immunoediting</p></div>
+</div>
+</div></div>
+
+<!-- SLIDE 13: RESISTANCE SCORES -->
+<div class="slide"><div class="slide-inner">
+<h2>Resistance Node Scoring — BiRAGAS Analysis</h2>
+<div style="font-size:.9em">
+<div style="display:flex;align-items:center;margin:6px 0"><span style="width:200px;flex-shrink:0"><strong>B2M loss</strong> <span class="tag tag-red">Terminal</span></span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:98%;background:var(--coral)">0.98</div></div></div>
+<div style="display:flex;align-items:center;margin:6px 0"><span style="width:200px;flex-shrink:0"><strong>JAK1 LOF</strong> <span class="tag tag-red">Critical</span></span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:95%;background:var(--coral)">0.95</div></div></div>
+<div style="display:flex;align-items:center;margin:6px 0"><span style="width:200px;flex-shrink:0"><strong>β-catenin (WNT)</strong></span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:88%;background:var(--gold)">0.88</div></div></div>
+<div style="display:flex;align-items:center;margin:6px 0"><span style="width:200px;flex-shrink:0"><strong>JAK2 LOF</strong></span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:85%;background:var(--gold)">0.85</div></div></div>
+<div style="display:flex;align-items:center;margin:6px 0"><span style="width:200px;flex-shrink:0"><strong>PTEN loss</strong></span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:80%;background:var(--gold)">0.80</div></div></div>
+<div style="display:flex;align-items:center;margin:6px 0"><span style="width:200px;flex-shrink:0"><strong>LAG-3 compensation</strong></span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:75%;background:var(--blue)">0.75</div></div></div>
+<div style="display:flex;align-items:center;margin:6px 0"><span style="width:200px;flex-shrink:0"><strong>MHC-I downreg</strong></span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:72%;background:var(--blue)">0.72</div></div></div>
+<div style="display:flex;align-items:center;margin:6px 0"><span style="width:200px;flex-shrink:0"><strong>TIM-3 compensation</strong></span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:65%;background:var(--blue)">0.65</div></div></div>
+<div style="display:flex;align-items:center;margin:6px 0"><span style="width:200px;flex-shrink:0"><strong>ARG1 (MDSC)</strong></span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:65%;background:var(--blue)">0.65</div></div></div>
+<div style="display:flex;align-items:center;margin:6px 0"><span style="width:200px;flex-shrink:0"><strong>TIGIT compensation</strong></span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:58%;background:var(--green)">0.58</div></div></div>
+<div style="display:flex;align-items:center;margin:6px 0"><span style="width:200px;flex-shrink:0"><strong>IDO1</strong></span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:55%;background:var(--green)">0.55</div></div></div>
+</div>
+</div></div>
+
+<!-- SLIDE 14: LAG-3/PD-1 SYNERGY -->
+<div class="slide"><div class="slide-inner">
+<h2>LAG-3/PD-1 Synergy — Kirkwood Cell 2024</h2>
+<div class="grid2">
+<div class="card" style="border-left:4px solid var(--blue)">
+<h3 style="color:var(--blue)">PD-1 (PDCD1)</h3>
+<p>PD-L1 engagement → <strong>SHP-2</strong> recruitment → dephosphorylation of ZAP-70, LAT, CD3ζ ITAMs</p>
+<p style="color:var(--coral)"><strong>Effect: Restricts PROLIFERATION</strong></p>
+<p style="font-size:.85em;color:var(--dim)">IL-2↓, cell cycle arrest</p>
+</div>
+<div class="card" style="border-left:4px solid var(--green)">
+<h3 style="color:var(--green)">LAG-3</h3>
+<p>MHC-II + FGL1 binding → <strong>KIEELE motif</strong> → intracellular inhibition</p>
+<p style="color:var(--coral)"><strong>Effect: Represses EFFECTOR FUNCTION</strong></p>
+<p style="font-size:.85em;color:var(--dim)">GZMB↓, PRF1↓, IFNG↓</p>
+</div>
+</div>
+<div class="card" style="text-align:center;margin-top:12px;border:2px solid var(--gold)">
+<h3 style="color:var(--gold)">Disrupted Autocrine IFN-γ Loop</h3>
+<div class="cascade" style="justify-content:center;margin:10px 0">
+<span class="node">T cell → IFN-γ</span><span class="arrow">→</span><span class="node">IFNGR</span><span class="arrow">→</span><span class="node">JAK/STAT1</span><span class="arrow">→</span><span class="node" style="color:var(--coral)">BLOCKED by PD-1+LAG-3</span>
+</div>
+<p><strong style="color:var(--green)">Dual blockade RESTORES this loop → self-amplifying antitumor response</strong></p>
+</div>
+</div></div>
+
+<!-- SLIDE 15: SUBTYPES A & B -->
+<div class="slide"><div class="slide-inner">
+<h2>Dim 3: Molecular Patient Subtypes (1/2) <span class="tag tag-green">10/10</span></h2>
+<div class="grid2">
+<div class="card" style="border-top:4px solid var(--green)">
+<h3 style="color:var(--green)">Subtype A: Immune Hot</h3>
+<p><strong>Signature UP:</strong> CD8A, GZMB, PRF1, IFNG, CXCL9/10, TCF7, PD-L1</p>
+<p><strong>Signature DOWN:</strong> CTNNB1, IDO1, ARG1</p>
+<p><strong>DAG Feature:</strong> IFN-γ feed-forward loop ACTIVE</p>
+<p><strong>Treatment:</strong> Single anti-PD-1</p>
+<p><strong style="color:var(--green)">Predicted Response: 60-70%</strong></p>
+</div>
+<div class="card" style="border-top:4px solid var(--blue)">
+<h3 style="color:var(--blue)">Subtype B: BRAF-Driven</h3>
+<p><strong>Signature UP:</strong> BRAF V600E, MEK↑, ERK↑, FOS, MYC, TERT</p>
+<p><strong>Signature DOWN:</strong> CD8A, CXCL9, BATF3</p>
+<p><strong>DAG Feature:</strong> Linear MAPK cascade dominant</p>
+<p><strong>Treatment:</strong> Dabrafenib+trametinib → then anti-PD-1</p>
+<p><strong style="color:var(--blue)">Predicted Response: 50-60% (sequential)</strong></p>
+</div>
+</div>
+</div></div>
+
+<!-- SLIDE 16: SUBTYPES C, D, E -->
+<div class="slide"><div class="slide-inner">
+<h2>Molecular Patient Subtypes (2/2)</h2>
+<div class="grid3">
+<div class="card" style="border-top:4px solid var(--coral)">
+<h3 style="color:var(--coral)">C: Immune Exhausted</h3>
+<p><strong>UP:</strong> PD-1↑↑, LAG-3↑↑, TIM-3, TIGIT, TOX↑↑, NR4A2, PRDM1</p>
+<p><strong>DOWN:</strong> TCF7, BATF, IL-2</p>
+<p><strong>DAG:</strong> IFN-γ autocrine BLOCKED</p>
+<p><em style="color:var(--gold)">= Kirkwood Cell 2024 biology</em></p>
+<p><strong>Rx:</strong> Anti-PD-1 + anti-LAG-3</p>
+<p><strong style="color:var(--coral)">Response: 40-55%</strong></p>
+</div>
+<div class="card" style="border-top:4px solid var(--dim)">
+<h3>D: Immune Desert</h3>
+<p><strong>UP:</strong> CTNNB1↑, PTEN loss, VEGFA</p>
+<p><strong>DOWN:</strong> CD8A↓↓, CXCL9↓↓, GZMB↓</p>
+<p><strong>DAG:</strong> WNT → CXCL9 repression</p>
+<p><strong>Rx:</strong> Vidutolimod or anti-WNT + anti-PD-1</p>
+<p><strong>Response: 20-35%</strong></p>
+</div>
+<div class="card" style="border-top:4px solid var(--gold)">
+<h3 style="color:var(--gold)">E: Myeloid-Suppressed</h3>
+<p><strong>UP:</strong> ARG1↑↑, IDO1↑, CSF1↑, FOXP3↑, CD163↑</p>
+<p><strong>DOWN:</strong> GZMB (suppressed), IL-2</p>
+<p><strong>DAG:</strong> CSF1→M2→ARG1→anergy</p>
+<p><strong>Rx:</strong> Anti-CSF1R + anti-PD-1</p>
+<p><strong style="color:var(--gold)">Response: 25-40%</strong></p>
+</div>
+</div>
+</div></div>
+
+<!-- SLIDE 17: CRISPR -->
+<div class="slide"><div class="slide-inner">
+<h2>Dim 4: CRISPR Perturbation Modeling <span class="tag tag-blue">9/10</span></h2>
+<div class="grid2">
+<div>
+<div class="grid2" style="gap:10px">
+<div class="card stat"><div class="num" style="font-size:1.4em">19,169</div><div class="lbl">Genes (Brunello)</div></div>
+<div class="card stat"><div class="num" style="font-size:1.4em">77,441</div><div class="lbl">sgRNA Guides</div></div>
+<div class="card stat"><div class="num" style="font-size:1.4em">88.9B</div><div class="lbl">Total Combinations</div></div>
+<div class="card stat"><div class="num" style="font-size:1.4em">15</div><div class="lbl">ACE Scoring Streams</div></div>
+</div>
+</div>
+<div>
+<h3>Melanoma Top Targets by ACE</h3>
+<div style="font-size:.85em">
+<div style="display:flex;align-items:center;margin:4px 0"><span style="width:100px"><strong>JAK1</strong></span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:91%;background:var(--coral)">-0.91 ⚠️</div></div></div>
+<div style="display:flex;align-items:center;margin:4px 0"><span style="width:100px"><strong>B2M</strong></span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:88%;background:var(--coral)">-0.88 ⚠️</div></div></div>
+<div style="display:flex;align-items:center;margin:4px 0"><span style="width:100px"><strong>BRAF</strong></span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:85%;background:var(--green)">-0.85 ✓</div></div></div>
+<div style="display:flex;align-items:center;margin:4px 0"><span style="width:100px"><strong>β-catenin</strong></span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:74%;background:var(--gold)">-0.74 ⚡</div></div></div>
+<div style="display:flex;align-items:center;margin:4px 0"><span style="width:100px"><strong>PD-1</strong></span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:72%;background:var(--green)">-0.72 ✓</div></div></div>
+<div style="display:flex;align-items:center;margin:4px 0"><span style="width:100px"><strong>LAG-3</strong></span><div class="bar-wrap" style="flex:1"><div class="bar" style="width:68%;background:var(--green)">-0.68 ✓</div></div></div>
+</div>
+</div>
+</div>
+</div></div>
+
+<!-- SLIDE 18: CRISPR SAFETY -->
+<div class="slide"><div class="slide-inner">
+<h2>CRISPR Safety Classification — Melanoma Targets</h2>
+<div class="grid2">
+<div class="card" style="border-left:4px solid var(--green)"><h3 style="color:var(--green)">✓ SAFE — Therapeutic Targets</h3>
+<table><tr><td><strong>BRAF</strong></td><td>ACE -0.85</td><td>Synergy: MEK (Bliss 0.92)</td></tr>
+<tr><td><strong>MEK1</strong></td><td>ACE -0.78</td><td>Synergy: BRAF (0.92)</td></tr>
+<tr><td><strong>PD-1</strong></td><td>ACE -0.72</td><td>Synergy: LAG-3 (Epistasis 0.91)</td></tr>
+<tr><td><strong>LAG-3</strong></td><td>ACE -0.68</td><td>Synergy: PD-1 (0.91)</td></tr>
+<tr><td><strong>CTLA-4</strong></td><td>ACE -0.65</td><td>Synergy: PD-1 (Bliss 0.87)</td></tr>
+<tr><td><strong>IDO1</strong></td><td>ACE -0.52</td><td>Context-dependent only</td></tr>
+<tr><td><strong>ARG1</strong></td><td>ACE -0.48</td><td>Synergy: IDO1 (0.71)</td></tr></table>
+</div>
+<div>
+<div class="card" style="border-left:4px solid var(--gold);margin-bottom:10px"><h3 style="color:var(--gold)">⚡ CAUTION</h3>
+<table><tr><td><strong>β-catenin</strong></td><td>ACE -0.74</td><td>Context-essential</td></tr>
+<tr><td><strong>TOX</strong></td><td>ACE -0.62</td><td>Also needed for memory</td></tr></table>
+</div>
+<div class="card" style="border-left:4px solid var(--coral)"><h3 style="color:var(--coral)">⚠️ DO NOT TARGET</h3>
+<table><tr><td><strong>JAK1</strong></td><td>ACE -0.91</td><td>Core Essential — IFN loss</td></tr>
+<tr><td><strong>B2M</strong></td><td>ACE -0.88</td><td>Core Essential — MHC-I loss</td></tr>
+<tr><td><strong>MYC</strong></td><td>ACE -0.70</td><td>Core Essential — lethal</td></tr></table>
+</div>
+</div>
+</div>
+</div></div>
+<!-- SLIDE 19: MULTI-MODAL -->
+<div class="slide"><div class="slide-inner">
+<h2>Dim 5: Multi-Modal Data Integration <span class="tag tag-green">10/10</span></h2>
+<p class="subtitle">9 Evidence Streams → DAGBuilder Bayesian Fusion</p>
+<div class="grid3">
+<div class="card stat" style="border-top:3px solid var(--green)"><div class="num" style="font-size:1.2em;color:var(--green)">0.95</div><div class="lbl">Mendelian Randomization</div></div>
+<div class="card stat" style="border-top:3px solid var(--blue)"><div class="num" style="font-size:1.2em;color:var(--blue)">0.90</div><div class="lbl">GWAS</div></div>
+<div class="card stat" style="border-top:3px solid var(--blue)"><div class="num" style="font-size:1.2em;color:var(--blue)">0.90</div><div class="lbl">SIGNOR Curated</div></div>
+<div class="card stat"><div class="num" style="font-size:1.2em">0.85</div><div class="lbl">eQTL (GTEx + TCGA)</div></div>
+<div class="card stat"><div class="num" style="font-size:1.2em">0.85</div><div class="lbl">CRISPR (DepMap)</div></div>
+<div class="card stat"><div class="num" style="font-size:1.2em">0.80</div><div class="lbl">Cell-Type Deconvolution</div></div>
+<div class="card stat"><div class="num" style="font-size:1.2em">0.70</div><div class="lbl">Pathway Enrichment</div></div>
+<div class="card stat"><div class="num" style="font-size:1.2em">0.65</div><div class="lbl">Temporal Granger</div></div>
+<div class="card stat"><div class="num" style="font-size:1.2em">0.35</div><div class="lbl">Transcriptomic DE</div></div>
+</div>
+<p style="text-align:center;margin-top:12px"><strong>Bayesian Aggregation:</strong> <code style="background:rgba(0,212,255,.1);padding:3px 8px;border-radius:4px;color:var(--blue)">confidence = 1.0 - ((1 - current) × (1 - new))</code></p>
+</div></div>
+
+<!-- SLIDE 20: COMBINATIONS -->
+<div class="slide"><div class="slide-inner">
+<h2>Dim 6: Drug Combination Synergy <span class="tag tag-green">10/10</span></h2>
+<table><thead><tr><th>Combination</th><th>Bliss</th><th>Epistasis</th><th>Comp Block</th><th>Best Subtype</th><th>Status</th></tr></thead><tbody>
+<tr><td><strong>Nivolumab + Ipilimumab</strong></td><td>0.87</td><td>0.91</td><td>0.62</td><td>A, C</td><td><span class="tag tag-green">FDA Approved</span></td></tr>
+<tr><td><strong>Relatlimab + Nivolumab</strong></td><td style="color:var(--green)"><strong>0.91</strong></td><td style="color:var(--green)"><strong>0.93</strong></td><td>0.74</td><td>C (Exhausted)</td><td><span class="tag tag-green">FDA Approved</span></td></tr>
+<tr><td><strong>Dabrafenib + Trametinib</strong></td><td>0.92</td><td>0.88</td><td>0.45</td><td>B (BRAF)</td><td><span class="tag tag-green">FDA Approved</span></td></tr>
+<tr><td><strong>Vidutolimod + Nivolumab</strong></td><td>0.76</td><td>0.82</td><td>0.68</td><td>D (Desert)</td><td><span class="tag tag-blue">Phase II</span></td></tr>
+<tr style="background:rgba(0,230,118,.06)"><td><strong>★ Anti-TIGIT+PD-1+LAG-3</strong></td><td>0.83</td><td>0.88</td><td style="color:var(--green)"><strong>0.94</strong></td><td>C</td><td><span class="tag tag-gold">BiRAGAS PREDICTED</span></td></tr>
+<tr style="background:rgba(0,230,118,.06)"><td><strong>★ Anti-WNT974 + Anti-PD-1</strong></td><td>0.72</td><td>0.79</td><td>0.81</td><td>D</td><td><span class="tag tag-gold">BiRAGAS PREDICTED</span></td></tr>
+<tr style="background:rgba(0,230,118,.06)"><td><strong>★ Anti-CSF1R+ARG1i+PD-1</strong></td><td>0.71</td><td>0.76</td><td>0.85</td><td>E</td><td><span class="tag tag-gold">BiRAGAS PREDICTED</span></td></tr>
+</tbody></table>
+</div></div>
+
+<!-- SLIDE 21: CASCADES -->
+<div class="slide"><div class="slide-inner">
+<h2>Key Signaling Cascades — Melanoma DAG</h2>
+<div class="card"><h3>BRAF→MAPK→Proliferation <span class="tag tag-green">Confidence: 0.95</span></h3>
+<div class="cascade"><span class="node">BRAF V600E</span><span class="arrow">→</span><span class="node">MEK1/2</span><span class="arrow">→</span><span class="node">ERK1/2</span><span class="arrow">→</span><span class="node">FOS / EGR1 / MYC</span><span class="arrow">→</span><span class="node">GABP</span><span class="arrow">→</span><span class="node">TERT</span><span class="arrow">→</span><span class="node" style="color:var(--coral)">Proliferation + Immortalization</span></div></div>
+<div class="card"><h3>IFN-γ Antitumor Cascade <span class="tag tag-green">Confidence: 0.93</span></h3>
+<div class="cascade"><span class="node">IFN-γ</span><span class="arrow">→</span><span class="node">IFNGR1/2</span><span class="arrow">→</span><span class="node">JAK1/JAK2</span><span class="arrow">→</span><span class="node">STAT1 (pY701)</span><span class="arrow">→</span><span class="node">IRF1</span><span class="arrow">→</span><span class="node" style="color:var(--green)">MHC-I ↑ / TAP1 / PSMB8</span></div></div>
+<div class="card"><h3>T-cell Exhaustion Program <span class="tag tag-blue">Confidence: 0.90</span></h3>
+<div class="cascade"><span class="node">Chronic Ag</span><span class="arrow">→</span><span class="node">Calcineurin/NFAT2</span><span class="arrow">→</span><span class="node">TOX</span><span class="arrow">→</span><span class="node">PRDM1 / ETV7</span><span class="arrow">→</span><span class="node" style="color:var(--coral)">PD-1↑ LAG-3↑ TIM-3↑ / TCF7↓</span></div></div>
+<div class="card"><h3>WNT Immune Exclusion <span class="tag tag-blue">Confidence: 0.94</span></h3>
+<div class="cascade"><span class="node">WNT ligand</span><span class="arrow">→</span><span class="node">β-catenin nuclear</span><span class="arrow">→</span><span class="node" style="color:var(--coral)">CXCL9/10/11 ↓</span><span class="arrow">→</span><span class="node">BATF3+ cDC1 ↓</span><span class="arrow">→</span><span class="node" style="color:var(--coral)">CD8+ T cells ↓ = Cold TME</span></div></div>
+</div></div>
+
+<!-- SLIDE 22: DIMS 7-9 -->
+<div class="slide"><div class="slide-inner">
+<h2>Dimensions 7–9</h2>
+<div class="grid3">
+<div class="card" style="border-top:3px solid var(--blue)"><h3>Neoadjuvant Trial Design <span class="tag tag-blue">9/10</span></h3>
+<p><strong>pCR Predictors:</strong></p>
+<p>• TCF7+ stem-like CD8+ T cells (baseline)</p>
+<p>• BATF3+ cDC1 infiltration</p>
+<p>• <strong>IFN-γ signature + high TMB = 100% pCR</strong></p>
+<p>• Clonal T-cell expansion on-treatment</p>
+<p style="color:var(--blue)">BiRAGAS: patient DAGs predict pCR before treatment</p></div>
+<div class="card" style="border-top:3px solid var(--gold)"><h3>Melanoma Prevention <span class="tag tag-gold">8/10</span></h3>
+<p><strong>Causal Cascade:</strong></p>
+<div class="cascade" style="flex-direction:column;align-items:flex-start;gap:2px">
+<div>BRAF V600E → MAPK activation</div>
+<div>→ Oncogene-induced senescence</div>
+<div>→ CDKN2A/p16 loss = escape</div>
+<div>→ STAT3 constitutive activation</div>
+<div>→ Melanoma transformation</div>
+</div>
+<p style="color:var(--gold)">Sulforaphane: do(SFN) → STAT3 suppression (score 0.67)</p></div>
+<div class="card" style="border-top:3px solid var(--blue)"><h3>Uveal Melanoma <span class="tag tag-blue">9/10</span></h3>
+<p><strong>Divergent Drivers:</strong></p>
+<p>• GNAQ/GNA11 (UM-specific, not in CM)</p>
+<p>• BAP1 loss = metastatic prognosis</p>
+<p>• 10× lower TMB than CM → checkpoint failure</p>
+<p>• Tebentafusp: gp100/HLA-A*02:01, KD 15 pM</p>
+<p style="color:var(--blue)">BiRAGAS: separate UM DAG reveals why checkpoints fail</p></div>
+</div>
+</div></div>
+
+<!-- SLIDE 23: DIMS 10-12 -->
+<div class="slide"><div class="slide-inner">
+<h2>Dimensions 10–12</h2>
+<div class="grid3">
+<div class="card" style="border-top:3px solid var(--green)"><h3>Trial Biomarker Discovery <span class="tag tag-green">10/10</span></h3>
+<p>BiRAGAS EvidenceInspector audits every biomarker for:</p>
+<p>• ≥2 evidence types per edge</p>
+<p>• Confidence score calibration</p>
+<p>• Evidence consistency</p>
+<p>GapAnalyzer identifies missing synergistic biomarker combinations for SPORE program</p></div>
+<div class="card" style="border-top:3px solid var(--gold)"><h3>Brain Metastasis <span class="tag tag-gold">8/10</span></h3>
+<p>Tissue-specific DAGs for brain mets vs primary:</p>
+<p>• BBB genes: SERPINE1, MMP2, VEGFA</p>
+<p>• Astrocyte: IL-6/TNF-α → STAT3 activation</p>
+<p>• Reduced CD8+ TIL density in CNS</p>
+<p>DAGComparator quantifies structural divergence</p></div>
+<div class="card" style="border-top:3px solid var(--coral)"><h3>Radiomics Integration <span class="tag tag-coral">7/10</span></h3>
+<p>Proposed 10th evidence stream:</p>
+<p>• Texture features → TMB estimate (wt 0.65)</p>
+<p>• Shape features → invasion phenotype (wt 0.55)</p>
+<p>• Delta-radiomics → early response</p>
+<p style="color:var(--coral)">Requires module extension (3-6 months)</p></div>
+</div>
+</div></div>
+
+<!-- SLIDE 24: MODULE INTEGRATION -->
+<div class="slide"><div class="slide-inner">
+<h2>23-Module Integration Map</h2>
+<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">
+<div class="card" style="padding:8px 12px;text-align:center;min-width:110px;border-top:2px solid var(--blue)"><strong style="font-size:.8em">M1 DAGBuilder</strong><br><span class="tag tag-green" style="font-size:.65em">10/10</span><br><span style="font-size:.65em;color:var(--dim)">CRITICAL</span></div>
+<div class="card" style="padding:8px 12px;text-align:center;min-width:110px;border-top:2px solid var(--blue)"><strong style="font-size:.8em">M2 MRValidator</strong><br><span class="tag tag-green" style="font-size:.65em">10/10</span><br><span style="font-size:.65em;color:var(--dim)">CRITICAL</span></div>
+<div class="card" style="padding:8px 12px;text-align:center;min-width:110px;border-top:2px solid var(--blue)"><strong style="font-size:.8em">M3 Centrality</strong><br><span class="tag tag-blue" style="font-size:.65em">9/10</span><br><span style="font-size:.65em;color:var(--dim)">HIGH</span></div>
+<div class="card" style="padding:8px 12px;text-align:center;min-width:110px;border-top:2px solid var(--blue)"><strong style="font-size:.8em">M4 TargetScorer</strong><br><span class="tag tag-green" style="font-size:.65em">10/10</span><br><span style="font-size:.65em;color:var(--dim)">HIGH</span></div>
+<div class="card" style="padding:8px 12px;text-align:center;min-width:110px;border-top:2px solid var(--green)"><strong style="font-size:.8em">M5 Causality</strong><br><span class="tag tag-green" style="font-size:.65em">10/10</span><br><span style="font-size:.65em;color:var(--dim)">CRITICAL</span></div>
+<div class="card" style="padding:8px 12px;text-align:center;min-width:110px;border-top:2px solid var(--green)"><strong style="font-size:.8em">M6 Direction</strong><br><span class="tag tag-green" style="font-size:.65em">10/10</span><br><span style="font-size:.65em;color:var(--dim)">CRITICAL</span></div>
+<div class="card" style="padding:8px 12px;text-align:center;min-width:110px;border-top:2px solid var(--green)"><strong style="font-size:.8em">M7 Confound</strong><br><span class="tag tag-blue" style="font-size:.65em">9/10</span><br><span style="font-size:.65em;color:var(--dim)">HIGH</span></div>
+<div class="card" style="padding:8px 12px;text-align:center;min-width:110px;border-top:2px solid var(--green)"><strong style="font-size:.8em">M8 Counterfact</strong><br><span class="tag tag-green" style="font-size:.65em">10/10</span><br><span style="font-size:.65em;color:var(--dim)">CRITICAL</span></div>
+<div class="card" style="padding:8px 12px;text-align:center;min-width:110px;border-top:2px solid var(--green)"><strong style="font-size:.8em">M9 Propagation</strong><br><span class="tag tag-green" style="font-size:.65em">10/10</span><br><span style="font-size:.65em;color:var(--dim)">CRITICAL</span></div>
+<div class="card" style="padding:8px 12px;text-align:center;min-width:110px;border-top:2px solid var(--green)"><strong style="font-size:.8em">M10 Resistance</strong><br><span class="tag tag-green" style="font-size:.65em">10/10</span><br><span style="font-size:.65em;color:var(--dim)">CRITICAL</span></div>
+<div class="card" style="padding:8px 12px;text-align:center;min-width:110px;border-top:2px solid var(--green)"><strong style="font-size:.8em">M11 Compensate</strong><br><span class="tag tag-green" style="font-size:.65em">10/10</span><br><span style="font-size:.65em;color:var(--dim)">CRITICAL</span></div>
+<div class="card" style="padding:8px 12px;text-align:center;min-width:110px;border-top:2px solid var(--gold)"><strong style="font-size:.8em">M12 TargetRank</strong><br><span class="tag tag-green" style="font-size:.65em">10/10</span><br><span style="font-size:.65em;color:var(--dim)">HIGH</span></div>
+<div class="card" style="padding:8px 12px;text-align:center;min-width:110px;border-top:2px solid var(--gold)"><strong style="font-size:.8em">M13 Druggable</strong><br><span class="tag tag-blue" style="font-size:.65em">9/10</span><br><span style="font-size:.65em;color:var(--dim)">HIGH</span></div>
+<div class="card" style="padding:8px 12px;text-align:center;min-width:110px;border-top:2px solid var(--gold)"><strong style="font-size:.8em">M14 Efficacy</strong><br><span class="tag tag-green" style="font-size:.65em">10/10</span><br><span style="font-size:.65em;color:var(--dim)">HIGH</span></div>
+<div class="card" style="padding:8px 12px;text-align:center;min-width:110px;border-top:2px solid var(--gold)"><strong style="font-size:.8em">M15 Safety</strong><br><span class="tag tag-green" style="font-size:.65em">10/10</span><br><span style="font-size:.65em;color:var(--dim)">HIGH</span></div>
+<div class="card" style="padding:8px 12px;text-align:center;min-width:110px;border-top:2px solid var(--gold)"><strong style="font-size:.8em">M16 Combos</strong><br><span class="tag tag-green" style="font-size:.65em">10/10</span><br><span style="font-size:.65em;color:var(--dim)">CRITICAL</span></div>
+<div class="card" style="padding:8px 12px;text-align:center;min-width:110px;border-top:2px solid var(--gold)"><strong style="font-size:.8em">M17 Stratify</strong><br><span class="tag tag-green" style="font-size:.65em">10/10</span><br><span style="font-size:.65em;color:var(--dim)">CRITICAL</span></div>
+<div class="card" style="padding:8px 12px;text-align:center;min-width:110px;border-top:2px solid var(--gold)"><strong style="font-size:.8em">M18 Compare</strong><br><span class="tag tag-green" style="font-size:.65em">10/10</span><br><span style="font-size:.65em;color:var(--dim)">HIGH</span></div>
+<div class="card" style="padding:8px 12px;text-align:center;min-width:110px;border-top:2px solid var(--gold)"><strong style="font-size:.8em">M19 Motifs</strong><br><span class="tag tag-blue" style="font-size:.65em">9/10</span><br><span style="font-size:.65em;color:var(--dim)">MEDIUM</span></div>
+<div class="card" style="padding:8px 12px;text-align:center;min-width:110px;border-top:2px solid var(--coral)"><strong style="font-size:.8em">M20 Inspector</strong><br><span class="tag tag-green" style="font-size:.65em">10/10</span><br><span style="font-size:.65em;color:var(--dim)">HIGH</span></div>
+<div class="card" style="padding:8px 12px;text-align:center;min-width:110px;border-top:2px solid var(--coral)"><strong style="font-size:.8em">M21 GapAnalyze</strong><br><span class="tag tag-green" style="font-size:.65em">10/10</span><br><span style="font-size:.65em;color:var(--dim)">HIGH</span></div>
+<div class="card" style="padding:8px 12px;text-align:center;min-width:110px;border-top:2px solid var(--coral)"><strong style="font-size:.8em">M22 LLM</strong><br><span class="tag tag-blue" style="font-size:.65em">9/10</span><br><span style="font-size:.65em;color:var(--dim)">MEDIUM</span></div>
+<div class="card" style="padding:8px 12px;text-align:center;min-width:110px;border-top:2px solid var(--coral)"><strong style="font-size:.8em">M23 Report</strong><br><span class="tag tag-blue" style="font-size:.65em">9/10</span><br><span style="font-size:.65em;color:var(--dim)">MEDIUM</span></div>
+</div>
+</div></div>
+
+<!-- SLIDE 25: SYNERGY PROJECTS -->
+<div class="slide"><div class="slide-inner">
+<h2>10 High-Impact Synergy Projects</h2>
+<div class="grid2">
+<div>
+<h3 style="color:var(--coral)">★ Transformative (4)</h3>
+<div class="card" style="border-left:3px solid var(--coral);padding:10px 14px;margin:6px 0"><strong>1. Causal Biomarker Discovery</strong> → <em>Nature Medicine</em></div>
+<div class="card" style="border-left:3px solid var(--coral);padding:10px 14px;margin:6px 0"><strong>2. LAG-3/PD-1 Resistance Mapping</strong> → <em>Cell</em></div>
+<div class="card" style="border-left:3px solid var(--coral);padding:10px 14px;margin:6px 0"><strong>9. CRISPR Synthetic Lethality</strong> → <em>Nature / Science</em></div>
+<div class="card" style="border-left:3px solid var(--coral);padding:10px 14px;margin:6px 0"><strong>10. Clinical Decision Support</strong> → <em>NEJM / Lancet Oncol</em></div>
+</div>
+<div>
+<h3 style="color:var(--gold)">High Impact (6)</h3>
+<div class="card" style="border-left:3px solid var(--gold);padding:10px 14px;margin:6px 0"><strong>3. Molecular Stratification</strong> → <em>JAMA Oncol</em></div>
+<div class="card" style="border-left:3px solid var(--gold);padding:10px 14px;margin:6px 0"><strong>4. FMT Immune Network</strong> → <em>Nature Medicine</em></div>
+<div class="card" style="border-left:3px solid var(--gold);padding:10px 14px;margin:6px 0"><strong>5. Uveal vs Cutaneous Atlas</strong> → <em>Cancer Cell</em></div>
+<div class="card" style="border-left:3px solid var(--gold);padding:10px 14px;margin:6px 0"><strong>6. Nevus→Melanoma Cascade</strong> → <em>Cancer Prev Res</em></div>
+<div class="card" style="border-left:3px solid var(--gold);padding:10px 14px;margin:6px 0"><strong>7. Multi-Modal Biomarker Fusion</strong> → <em>JCO / CCR</em></div>
+<div class="card" style="border-left:3px solid var(--gold);padding:10px 14px;margin:6px 0"><strong>8. Brain Met Causal Atlas</strong> → <em>Neuro-Oncology</em></div>
+</div>
+</div>
+</div></div>
+<!-- SLIDE 26: 5 GAPS -->
+<div class="slide"><div class="slide-inner">
+<h2>5 Critical Gaps BiRAGAS Solves</h2>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="card" style="border-left:4px solid var(--coral)"><div class="grid2" style="grid-template-columns:1fr 30px 1fr"><div><h3 style="color:var(--coral)">Correlative Biomarkers</h3><p style="font-size:.85em">Predict outcome but don't prove causation</p></div><div style="display:flex;align-items:center;color:var(--green);font-size:1.5em;font-weight:700">→</div><div><h3 style="color:var(--green)">Causal Biomarkers</h3><p style="font-size:.85em">MR-validated with effect sizes + directionality</p></div></div></div>
+<div class="card" style="border-left:4px solid var(--coral)"><div class="grid2" style="grid-template-columns:1fr 30px 1fr"><div><h3 style="color:var(--coral)">Empirical Combinations</h3><p style="font-size:.85em">Intuition-based, vast unexplored space</p></div><div style="display:flex;align-items:center;color:var(--green);font-size:1.5em;font-weight:700">→</div><div><h3 style="color:var(--green)">Rational Combinations</h3><p style="font-size:.85em">88.9B evaluated computationally, 12 synergy models</p></div></div></div>
+<div class="card" style="border-left:4px solid var(--coral)"><div class="grid2" style="grid-template-columns:1fr 30px 1fr"><div><h3 style="color:var(--coral)">Clinical Staging (AJCC)</h3><p style="font-size:.85em">Crude, high within-stage variability</p></div><div style="display:flex;align-items:center;color:var(--green);font-size:1.5em;font-weight:700">→</div><div><h3 style="color:var(--green)">Molecular Subtypes</h3><p style="font-size:.85em">5 DAG-based subtypes with treatment mapping</p></div></div></div>
+<div class="card" style="border-left:4px solid var(--coral)"><div class="grid2" style="grid-template-columns:1fr 30px 1fr"><div><h3 style="color:var(--coral)">Reactive Resistance</h3><p style="font-size:.85em">Identified after clinical failure</p></div><div style="display:flex;align-items:center;color:var(--green);font-size:1.5em;font-weight:700">→</div><div><h3 style="color:var(--green)">Predictive Resistance</h3><p style="font-size:.85em">Escape routes predicted before treatment</p></div></div></div>
+<div class="card" style="border-left:4px solid var(--coral)"><div class="grid2" style="grid-template-columns:1fr 30px 1fr"><div><h3 style="color:var(--coral)">Single-Disease Focus</h3><p style="font-size:.85em">Melanoma-only analysis</p></div><div style="display:flex;align-items:center;color:var(--green);font-size:1.5em;font-weight:700">→</div><div><h3 style="color:var(--green)">Cross-Disease Learning</h3><p style="font-size:.85em">60+ disease DAGs, autoimmune mirror biology</p></div></div></div>
+</div>
+</div></div>
+
+<!-- SLIDE 27: TIERS -->
+<div class="slide"><div class="slide-inner">
+<h2>3-Tier Collaboration Framework</h2>
+<div class="grid3">
+<div class="tier-card t1 card"><h3 style="color:var(--green)">Tier 1: Pilot</h3><div class="price" style="color:var(--green)">$150K–250K</div><p><strong>3–6 months</strong></p><hr style="border-color:var(--border);margin:10px 0"><p style="font-size:.85em;text-align:left">• Public data (TCGA, DepMap, GWAS)<br>• Melanoma causal DAG<br>• Top 50 ranked targets<br>• Resistance profiles<br>• Joint publication<br>• API access + training</p></div>
+<div class="tier-card t2 card"><h3 style="color:var(--blue)">Tier 2: Translational</h3><div class="price" style="color:var(--blue)">$500K–$1M</div><p><strong>1–2 years</strong></p><hr style="border-color:var(--border);margin:10px 0"><p style="font-size:.85em;text-align:left">• Proprietary trial data integration<br>• Patient-level DAGs (100+ patients)<br>• CRISPR MegaScale screens<br>• SPORE supplemental grant<br>• 3-5 co-authored publications<br>• Clinical prototype</p></div>
+<div class="tier-card t3 card"><h3 style="color:var(--gold)">Tier 3: Strategic Alliance</h3><div class="price" style="color:var(--gold)">$2M–$5M</div><p><strong>3–5 years</strong></p><hr style="border-color:var(--border);margin:10px 0"><p style="font-size:.85em;text-align:left">• Full UPMC deployment<br>• Prospective clinical validation<br>• FDA SaMD engagement<br>• Multi-center via Int'l Melanoma WG<br>• Patent portfolio<br>• R01/P01 grants<br>• 10+ fellow training</p></div>
+</div>
+</div></div>
+
+<!-- SLIDE 28: TIMELINE -->
+<div class="slide"><div class="slide-inner">
+<h2>Proposed Timeline — 24 Months</h2>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div class="card" style="display:flex;align-items:center;padding:10px 16px"><span style="width:80px;color:var(--blue);font-weight:700">Month 1</span><span style="flex:1">Data Ingestion — TCGA-SKCM, DepMap melanoma, GWAS Catalog</span></div>
+<div class="card" style="display:flex;align-items:center;padding:10px 16px"><span style="width:80px;color:var(--blue);font-weight:700">Month 2</span><span style="flex:1">Phases 1-3 — Melanoma consensus DAG + MR validation + centrality</span></div>
+<div class="card" style="display:flex;align-items:center;padding:10px 16px"><span style="width:80px;color:var(--green);font-weight:700">Month 3</span><span style="flex:1">Phases 4-5 — Counterfactual simulations + target ranking + combinations</span></div>
+<div class="card" style="display:flex;align-items:center;padding:10px 16px"><span style="width:80px;color:var(--green);font-weight:700">Month 4</span><span style="flex:1">Phases 6-7 — Patient stratification + FDA-aligned reporting</span></div>
+<div class="card" style="display:flex;align-items:center;padding:10px 16px"><span style="width:80px;color:var(--gold);font-weight:700">Month 5</span><span style="flex:1">Validation against Kirkwood's published clinical outcomes</span></div>
+<div class="card" style="display:flex;align-items:center;padding:10px 16px;border:1px solid var(--green)"><span style="width:80px;color:var(--green);font-weight:700">Month 6</span><span style="flex:1"><strong>PILOT DELIVERABLE</strong> — Full report + API + fellow training</span></div>
+<div class="card" style="display:flex;align-items:center;padding:10px 16px"><span style="width:80px;color:var(--blue);font-weight:700">Mo 7-12</span><span style="flex:1">Tier 2 — Proprietary data integration, patient-level DAGs, CRISPR screens</span></div>
+<div class="card" style="display:flex;align-items:center;padding:10px 16px"><span style="width:80px;color:var(--gold);font-weight:700">Mo 13-24</span><span style="flex:1">Clinical prototype + SPORE supplement + multi-center validation</span></div>
+</div>
+</div></div>
+
+<!-- SLIDE 29: RISKS -->
+<div class="slide"><div class="slide-inner">
+<h2>Risk Assessment & Mitigation</h2>
+<div class="grid3">
+<div class="card" style="border-top:3px solid var(--gold)"><h3 style="color:var(--gold)">Data Access</h3><span class="tag tag-gold">MEDIUM</span><p style="font-size:.85em;margin-top:6px">Pharma restrictions on trial data. <strong>Mitigation:</strong> Start with public data. SPORE framework enables sharing.</p></div>
+<div class="card" style="border-top:3px solid var(--green)"><h3>Melanoma Analysis</h3><span class="tag tag-green">LOW</span><p style="font-size:.85em;margin-top:6px">Not yet in 60+ diseases. <strong>Mitigation:</strong> Disease-agnostic pipeline. Deployable in 2-4 weeks.</p></div>
+<div class="card" style="border-top:3px solid var(--green)"><h3>Computational Scale</h3><span class="tag tag-green">LOW</span><p style="font-size:.85em;margin-top:6px">Large trial cohorts. <strong>Mitigation:</strong> Chunked processing, cloud deployment.</p></div>
+<div class="card" style="border-top:3px solid var(--gold)"><h3 style="color:var(--gold)">Clinical Translation</h3><span class="tag tag-gold">MEDIUM</span><p style="font-size:.85em;margin-top:6px">In-silico → bedside gap. <strong>Mitigation:</strong> FDA-aligned reports. Retrospective first.</p></div>
+<div class="card" style="border-top:3px solid var(--green)"><h3>IP Allocation</h3><span class="tag tag-green">LOW</span><p style="font-size:.85em;margin-top:6px"><strong>Mitigation:</strong> Platform IP → Ayass. Disease discoveries → jointly owned.</p></div>
+<div class="card" style="border-top:3px solid var(--gold)"><h3 style="color:var(--gold)">Radiomics Gap</h3><span class="tag tag-gold">MEDIUM</span><p style="font-size:.85em;margin-top:6px">Not natively supported. <strong>Mitigation:</strong> Additional evidence stream. Full module: 3-6 months.</p></div>
+</div>
+</div></div>
+
+<!-- SLIDE 30: WHY NOW -->
+<div class="slide"><div class="slide-inner" style="text-align:center">
+<h1>Why This Collaboration Matters Now</h1>
+<div class="grid2" style="margin-top:30px;max-width:900px;margin-left:auto;margin-right:auto">
+<div class="card" style="border-left:4px solid var(--blue)"><h3 style="color:var(--blue)">50 Years of Data</h3><p>Kirkwood's program has generated the most comprehensive multi-modal melanoma dataset in the field — GWAS, transcriptomics, CRISPR, 300+ trials, 200+ fellows.</p></div>
+<div class="card" style="border-left:4px solid var(--green)"><h3 style="color:var(--green)">BiRAGAS Causal Engine</h3><p>The most rigorous causal inference system purpose-built for biology — 7 phases, 23 modules, 88.9B CRISPR combinations, 60+ disease analyses.</p></div>
+<div class="card" style="border-left:4px solid var(--gold)"><h3 style="color:var(--gold)">Industry Inflection</h3><p>Anthropic acquired Coefficient Bio for $400M (April 2026). AI-driven biology entering mainstream pharma. Correlative biomarkers no longer sufficient.</p></div>
+<div class="card" style="border-left:4px solid var(--coral)"><h3 style="color:var(--coral)">SPORE Funding Ready</h3><p>Active NCI SPORE grant ($12M+) provides immediate funding vehicle. Supplemental grant opportunity for BiRAGAS integration.</p></div>
+</div>
+</div></div>
+
+<!-- SLIDE 31: MOLECULAR SUMMARY -->
+<div class="slide"><div class="slide-inner">
+<h2>33 Molecular Targets — Complete DAG Summary</h2>
+<div class="grid3">
+<div class="card"><h3 style="color:var(--green)">Tier 1 Drivers (9)</h3>
+<p>BRAF V600E (-0.85)<br>NRAS Q61 (-0.72)<br>PD-1/PDCD1 (-0.72)<br>LAG-3 (-0.68)<br>CTLA-4 (-0.65)<br>IFN-γ (master cytokine)<br>TCF-1/TCF7 (checkpoint response)<br>β-catenin/CTNNB1 (-0.74)<br>PTEN (+0.71, TSG)</p></div>
+<div class="card"><h3 style="color:var(--blue)">Tier 2 Targets (8)</h3>
+<p>TIM-3/HAVCR2 (-0.56)<br>TIGIT (-0.52)<br>IDO1 (-0.52)<br>ARG1 (-0.48)<br>CSF1R (-0.46)<br>TOX (-0.62)<br>B7-H3/CD276<br>FOXP3 (-0.44)</p></div>
+<div class="card"><h3 style="color:var(--coral)">Resistance / Essential (5)</h3>
+<p style="color:var(--coral)">⚠️ JAK1 (-0.91) — DO NOT TARGET<br>⚠️ JAK2 (-0.78)<br>⚠️ B2M (-0.88) — Terminal<br>⚠️ MYC (-0.70) — Essential<br>⚠️ TP53 (-0.54) — Essential</p>
+<p style="font-size:.85em;margin-top:8px"><strong>+ Biomarkers:</strong> CD8A, GZMB, PRF1, CXCL9/10/11, BATF3, NR4A2, PRDM1, ETV7, gp100</p></div>
+</div>
+</div></div>
+
+<!-- SLIDE 33: NOVEL COMBOS -->
+<div class="slide"><div class="slide-inner">
+<h2>BiRAGAS-Predicted Novel Combinations</h2>
+<div class="grid2">
+<div class="card" style="border-left:4px solid var(--coral)"><h3>★ Triple Checkpoint</h3><p><strong>Anti-TIGIT + Anti-PD-1 + Anti-LAG-3</strong></p><p>Compensation Blocking: <strong style="color:var(--green)">0.94</strong></p><p>Escape probability: <span style="color:var(--coral)">65%</span> (dual) → <span style="color:var(--green)">12%</span> (triple)</p><p style="color:var(--coral);font-size:.85em">⚠️ Autoimmune risk: 0.78 — dose titration required</p><p><strong>Best for:</strong> Subtype C (Immune Exhausted)</p></div>
+<div class="card" style="border-left:4px solid var(--blue)"><h3>★ WNT Inhibitor + Checkpoint</h3><p><strong>PORCN inhibitor (WNT974) + Anti-PD-1</strong></p><p>Compensation Blocking: <strong style="color:var(--green)">0.81</strong></p><p>Mechanism: De-repress CXCL9/10/11 → restore DC recruitment → enable T-cell infiltration</p><p><strong>Best for:</strong> Subtype D (Immune Desert)</p></div>
+<div class="card" style="border-left:4px solid var(--green)"><h3>★ Myeloid + Checkpoint</h3><p><strong>Anti-CSF1R + ARG1 inhibitor + Anti-PD-1</strong></p><p>Compensation Blocking: <strong style="color:var(--green)">0.85</strong></p><p>Mechanism: Block parallel suppressive axes (ARG1 ↔ IDO1 compensate each other)</p><p><strong>Best for:</strong> Subtype E (Myeloid-Suppressed)</p></div>
+<div class="card" style="border-left:4px solid var(--gold)"><h3>★ Epigenetic + Checkpoint</h3><p><strong>HDAC inhibitor + Anti-PD-1</strong></p><p>Mechanism: Restore epigenetically silenced MHC-I → re-enable antigen presentation</p><p>Bliss: 0.65 — moderate but addresses otherwise untreatable resistance</p><p><strong>Best for:</strong> MHC-I silenced (non-LOF) tumors</p></div>
+</div>
+</div></div>
+
+<!-- SLIDE 34: ABOUT AYASS -->
+<div class="slide"><div class="slide-inner">
+<h2>About Ayass BioScience, LLC</h2>
+<div class="grid2">
+<div>
+<div class="grid2" style="gap:10px">
+<div class="card stat"><div class="num" style="font-size:1.4em;color:var(--gold)">$23M</div><div class="lbl">Self-Funded R&D (15 years)</div></div>
+<div class="card stat"><div class="num" style="font-size:1.4em">837+</div><div class="lbl">Python Modules</div></div>
+<div class="card stat"><div class="num" style="font-size:1.4em">8.6M</div><div class="lbl">Bio-RAG Vectors</div></div>
+<div class="card stat"><div class="num" style="font-size:1.4em">118</div><div class="lbl">Tool Integrations</div></div>
+<div class="card stat"><div class="num" style="font-size:1.4em">13</div><div class="lbl">REST API Endpoints</div></div>
+<div class="card stat"><div class="num" style="font-size:1.4em">6</div><div class="lbl">Academic Partners</div></div>
+</div>
+</div>
+<div class="card">
+<h3>Platform Capabilities</h3>
+<p>• <strong>CLIA-certified</strong> clinical laboratory for transcriptomic profiling</p>
+<p>• <strong>7-phase, 23-module</strong> causality inference framework</p>
+<p>• <strong>88.9 billion</strong> CRISPR gene combination modeling</p>
+<p>• <strong>5-method</strong> Mendelian Randomization validation</p>
+<p>• <strong>12 synergy models</strong> for drug combination prediction</p>
+<p>• <strong>17-scenario</strong> stress test validation</p>
+<p>• <strong>60+ disease</strong> analyses completed</p>
+<p style="margin-top:12px"><strong>Academic Partners:</strong> USC, UAMS, Harvard (×2), UCI (×2)</p>
+<p><strong>Location:</strong> Frisco, Texas</p>
+<p><strong>Founder:</strong> Dr. Mohamad Ammar Ayass</p>
+</div>
+</div>
+</div></div>
+
+<!-- SLIDE 35: THANK YOU -->
+<div class="slide"><div class="slide-inner" style="text-align:center">
+<div class="big-title" style="margin-bottom:30px">Thank You</div>
+<p style="font-size:1.2em;color:var(--dim);max-width:700px;margin:0 auto 30px;line-height:1.6">Causal inference represents the next frontier in melanoma immunotherapy. The combination of Dr. Kirkwood's unparalleled clinical and translational expertise with BiRAGAS's computational causality framework could accelerate discoveries that improve patient outcomes.</p>
+<div class="card" style="max-width:500px;margin:0 auto;text-align:center">
+<h3>Contact</h3>
+<p><strong>Ayass BioScience, LLC</strong></p>
+<p>Frisco, Texas</p>
+<p style="color:var(--blue)">www.ayassbioscience.com</p>
+<p style="margin-top:10px;color:var(--dim)">Dr. Mohamad Ammar Ayass — Founder & CEO</p>
+</div>
+</div></div>
+
+</div><!-- end #slides -->
+
+<!-- NAV BAR -->
+<div id="nav">
+<button onclick="goSlide(current-1)" title="Previous">◀</button>
+<span id="counter">1 / 35</span>
+<button onclick="goSlide(current+1)" title="Next">▶</button>
+<button id="audio-btn" onclick="toggleAudio()" title="Play/Pause Audio">🔊 Audio</button>
+</div>
+
+<!-- AUDIO ELEMENTS -->
+<script>
+const TOTAL=34;let current=0,playing=false;
+const audioEls=[];
+for(let i=1;i<=TOTAL;i++){const a=new Audio(`audio/slide_${String(i).padStart(2,'0')}.mp3`);audioEls.push(a)}
+
+// Molecular background
+(function(){const bg=document.getElementById('molBg');const colors=['var(--blue)','var(--green)','var(--gold)','var(--coral)'];
+for(let i=0;i<40;i++){const d=document.createElement('div');const isHex=Math.random()>.6;d.className='mol'+(isHex?' hex':'');
+const s=Math.random()*60+20;d.style.width=s+'px';d.style.height=s+'px';d.style.left=Math.random()*100+'%';
+d.style.background=colors[Math.floor(Math.random()*colors.length)];d.style.animationDuration=(Math.random()*30+20)+'s';
+d.style.animationDelay=(-Math.random()*30)+'s';bg.appendChild(d)}
+for(let i=0;i<15;i++){const h=document.createElement('div');h.className='helix';h.style.height=(Math.random()*200+100)+'px';
+h.style.left=Math.random()*100+'%';h.style.background=colors[Math.floor(Math.random()*colors.length)];
+h.style.animationDuration=(Math.random()*40+25)+'s';h.style.animationDelay=(-Math.random()*30)+'s';bg.appendChild(h)}})();
+
+function goSlide(n){
+  if(n<0||n>=TOTAL)return;
+  audioEls[current].pause();audioEls[current].currentTime=0;
+  current=n;
+  document.getElementById('slides').style.transform=`translateX(-${current*100}vw)`;
+  document.getElementById('counter').textContent=`${current+1} / ${TOTAL}`;
+  document.getElementById('progress').style.width=`${((current+1)/TOTAL)*100}%`;
+  if(playing){audioEls[current].play().catch(()=>{})}
+}
+
+function toggleAudio(){
+  playing=!playing;
+  const btn=document.getElementById('audio-btn');
+  if(playing){audioEls[current].play().catch(()=>{});btn.textContent='🔊 Audio'}
+  else{audioEls[current].pause();btn.textContent='🔇 Muted'}
+}
+
+// Auto-advance when audio ends
+audioEls.forEach((a,i)=>{a.addEventListener('ended',()=>{if(i<TOTAL-1&&playing)goSlide(i+1)})});
+
+// Keyboard nav
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' ')goSlide(current+1);
+  if(e.key==='ArrowLeft')goSlide(current-1);
+  if(e.key==='a'||e.key==='A')toggleAudio();
+});
+
+// Init
+document.getElementById('progress').style.width=`${(1/TOTAL)*100}%`;
+</script>
+</body></html>
